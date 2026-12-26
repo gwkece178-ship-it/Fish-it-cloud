@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fish It Cloud</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{text-align:center;padding:30px 0}
+h1{color:#54c8ff;font-size:32px}
+p{color:#aabbd0}
+.card{
+ background:#111d32;border:1px solid #243b59;
+ border-radius:18px;padding:22px;margin:18px 0;
+}
+.status{color:#ffcb60}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:12px;background:#159fe8;
+ color:white;font-weight:bold;font-size:16px;
+}
+button:disabled{opacity:.5}
+.screen{
+ background:#050914;border:1px solid #30445f;
+ border-radius:14px;height:210px;
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ color:#8296ad;padding:20px;
+}
+footer{text-align:center;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <h1>🎣 FISH IT CLOUD</h1>
+ <p>Virtual Cloud Gaming Dashboard</p>
+</header>
+
+<div class="card">
+ <h3>Status Cloud</h3>
+ <p class="status" id="status">● Offline</p>
+ <button id="start">START CLOUD</button>
+</div>
+
+<div class="card">
+ <h3>Virtual Screen</h3>
+ <div class="screen" id="screen">
+  Cloud belum terhubung.<br>
+  Ini masih tampilan demo.
+ </div>
+</div>
+
+<div class="card">
+ <h3>Cloud Session</h3>
+ <h2 id="timer">00:00:00</h2>
+ <p>Waktu sesi demo</p>
+</div>
+
+<footer>
+ FISH IT CLOUD • Prototype
+</footer>
+
+<script>
+let seconds=0;
+let running=false;
+let interval;
+
+document.getElementById("start").onclick=()=>{
+ if(running)return;
+ running=true;
+ seconds=0;
+
+ document.getElementById("status").textContent="● Demo aktif";
+ document.getElementById("screen").textContent=
+ "Dashboard demo aktif. Belum terhubung ke Android virtual.";
+
+ interval=setInterval(()=>{
+  seconds++;
+  let h=String(Math.floor(seconds/3600)).padStart(2,"0");
+  let m=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+  let s=String(seconds%60).padStart(2,"0");
+  document.getElementById("timer").textContent=`${h}:${m}:${s}`;
+ },1000);
+};
+</script>
+</body>
+</html>
